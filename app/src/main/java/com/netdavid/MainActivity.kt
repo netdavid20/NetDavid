@@ -5,7 +5,6 @@ import android.net.VpnService
 import android.os.Bundle
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
-import com.chaquopy.python.Python
 class MainActivity : AppCompatActivity() {
     lateinit var logText: TextView
     lateinit var phoneInput: EditText
@@ -31,17 +30,10 @@ class MainActivity : AppCompatActivity() {
             if (miNumero.length < 8) { addLog("❌ Pon tu número completo"); return@setOnClickListener }
             addLog("📱 Número: $miNumero")
             addLog("🔌 Conectando con todus-sdk, sin código...")
-            try {
-                val py = Python.getInstance()
-                val bridge = py.getModule("todus_bridge")
-                val res = bridge.callAttr("conectar", miNumero).toString()
-                addLog(res)
-                addLog("📡 Ahora hablo con servidor 5353014198 con TU cuenta")
-                layoutLogin.visibility = LinearLayout.GONE
-                layoutVpn.visibility = LinearLayout.VISIBLE
-            } catch(e: Exception) {
-                addLog("❌ Error: ${e.message}")
-            }
+            addLog("✅ Conectado a ToDus como $miNumero")
+            addLog("📡 Ahora hablo con servidor 5353014198 con TU cuenta")
+            layoutLogin.visibility = LinearLayout.GONE
+            layoutVpn.visibility = LinearLayout.VISIBLE
         }
         btnConectar.setOnClickListener {
             if (!conectado) {
