@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="14dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="NetDavid" android:textSize="30sp" android:textStyle="bold" android:gravity="center"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="VPN para todo el teléfono por ToDus" android:gravity="center"/>
+    <LinearLayout android:id="@+id/layoutLogin" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="1. Pon tu número de ToDus (sin código):"/>
+        <EditText android:id="@+id/phoneInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Ej: 5355XXXXXXX" android:inputType="phone"/>
+        <Button android:id="@+id/btnLogin" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CONECTAR CON MI NÚMERO"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/layoutVpn" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone">
+        <Button android:id="@+id/btnConectar" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CONECTAR NetDavid VPN"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Log del servidor:" android:layout_marginTop="14dp" android:textStyle="bold"/>
+    <TextView android:id="@+id/logText" android:layout_width="match_parent" android:layout_height="300dp" android:text="Log de NetDavid:\n" android:background="#111111" android:textColor="#00FF00" android:padding="10dp"/>
+</LinearLayout>
+</ScrollView>
